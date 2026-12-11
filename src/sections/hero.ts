@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { rollBtn } from "../lib/ui";
-import { thumb } from "../lib/thumbs";
+import { img } from "../lib/photos";
 import { splitLines } from "../lib/reveal";
 import type { HeroGrid } from "../lib/hero-grid";
 
@@ -9,28 +9,30 @@ import type { HeroGrid } from "../lib/hero-grid";
 const gridModule = import("../lib/hero-grid");
 import "./hero.css";
 
-const CARDS = ["Leque de cartas", "Roda de projetos", "Slider circular", "Malha no scroll", "Pilha de fotos", "Texto cruzado",
-  "Wipe em degraus", "Dispersão", "Cartas empilhadas", "Papel rasgado", "Lista de processo"];
-const CLIENTS = [
-  `<span class="w1">ATELIER<b>LUME</b></span>`, `<span class="w2">nave records</span>`, `<span class="w3">Brasa°</span>`,
-  `<span class="w4">MARÉ<br>LAB</span>`, `<span class="w5">PONTO<i>N</i></span>`,
+// Cards on the 3D wall: one photo per card, label underneath. Mixed niches so every row shows all three.
+const WALL: [string, string][] = [
+  ["Casamento · Ana & Léo", "cas-04"], ["Retrato · Júlia", "ret-01"], ["Marca · Café Orla", "mar-07"],
+  ["Casamento na serra", "cas-07"], ["Ensaio de casal", "ret-06"], ["Editorial · Atelier Vento", "mar-11"],
+  ["Cerimônia · Bia & Davi", "cas-03"], ["Retrato de estúdio", "ret-11"], ["Gastronomia · Casa Brasa", "mar-06"],
+  ["Festa · Mari & Rô", "cas-15"], ["Produto · Lumi Skin", "mar-12"],
 ];
-const AV = [["#ff4f12", "#ffd2bd"], ["#2f5d50", "#cfe3d9"], ["#6b7cff", "#dfe3ff"], ["#f2c14e", "#3a2c06"], ["#d9d2c5", "#2a292a"]];
-const avatar = (i: number) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${AV[i][0]}"/><circle cx="16" cy="13" r="6" fill="${AV[i][1]}"/><rect x="6" y="21" width="20" height="14" rx="7" fill="${AV[i][1]}"/></svg>`)}`;
+const CARDS = WALL.map(([label]) => label);
+const AVATARS = ["ava-04", "ava-01", "ava-05", "ava-02", "ava-03"];
+const STATS: [string, string][] = [["12", "anos de estrada"], ["340+", "casamentos"], ["1.200", "retratos"], ["90", "marcas atendidas"], ["48 h", "para a prévia"]];
 
 export const heroHTML = `
 <section id="hero" class="hero" data-theme="dark">
   <div class="hero__gl" aria-hidden="true"></div>
-  <ul class="sr-only">${CARDS.map((c) => `<li><a href="#">${c}</a></li>`).join("")}</ul>
+  <ul class="sr-only">${CARDS.map((c) => `<li><a href="#portfolio">${c}</a></li>`).join("")}</ul>
   <div class="container hero__copy">
     <div>
-      <h1 class="h1 hero__title" aria-label="Dê a qualquer site animação de premiação em minutos.">${["Dê a qualquer site animação", "de premiação em minutos."]
+      <h1 class="h1 hero__title" aria-label="Fotografia autoral para casamentos, retratos e marcas.">${["Fotografia autoral para", "casamentos, retratos e marcas."]
         .map((l) => `<span class="rh-line" aria-hidden="true"><span class="rh-text">${l}</span><span class="rh-bar rh-bar--brand"></span><span class="rh-bar rh-bar--fg"></span></span>`).join("<br>")}</h1>
-      <p class="hero__lead">As mesmas animações GSAP que entregamos para marcas exigentes, prontas para React, Vue e HTML. Copie ou use seu agente de IA.</p>
-      <div class="hero__ctas">${rollBtn("Quero acesso", { cls: "btn btn--brand" })}${rollBtn("Pegar 22 componentes grátis", { cls: "btn" })}</div>
-      <div class="hero__proof"><ul>${AV.map((_, i) => `<li style="z-index:${5 - i}"><img src="${avatar(i)}" alt=""/></li>`).join("")}</ul><p>Junte-se a quem lidera o mercado</p></div>
+      <p class="hero__lead">Direção leve, luz natural e edição feita à mão, do primeiro contato à galeria entregue. Baseada em Curitiba, com agenda para viagens em todo o Brasil.</p>
+      <div class="hero__ctas">${rollBtn("Agendar conversa", { cls: "btn btn--brand", href: "#contato" })}${rollBtn("Ver portfólio", { cls: "btn", href: "#portfolio" })}</div>
+      <div class="hero__proof"><ul>${AVATARS.map((a, i) => `<li style="z-index:${5 - i}"><img src="${img(a, "sm")}" alt="" width="32" height="32"/></li>`).join("")}</ul><p><b>Nota 4,9</b> de mais de 180 clientes</p></div>
     </div>
-    <div class="hero__clients"><p>Usado em sites de</p><ul>${CLIENTS.map((c) => `<li><span>${c}</span></li>`).join("")}</ul></div>
+    <div class="hero__clients"><p>Em números</p><ul>${STATS.map(([n, l]) => `<li><span><b>${n}</b> ${l}</span></li>`).join("")}</ul></div>
   </div>
 </section>`;
 
@@ -41,7 +43,7 @@ export const heroHTML = `
  *   0.46  copy block rises from the centre to its place, "sharp" 1.08s
  *   0.58  buttons fade up 16px, power2.out 0.7s
  *   0.68  avatars scale 0.5 → 1 and fade, power4.out 0.62s, stagger 0.05; caption at 0.93
- *   0.73  "used on" fades up 16px; logos rise from below their mask from 0.75, stagger 0.083, power2.out 0.65s
+ *   0.73  "em números" fades up 16px; stats rise from below their mask from 0.75, stagger 0.083, power2.out 0.65s
  *   0.98  card grid fades in (wrapper 0.3s) and settles: zoom, pan and lens, expo.out 1.6s
  */
 export function initHero() {
@@ -54,7 +56,7 @@ export function initHero() {
   const copyEnd = () => grid?.setCopyEnd((copy.offsetTop + copy.offsetHeight) / root.offsetHeight);
   new ResizeObserver(copyEnd).observe(root);
   gridModule.then(({ heroGrid }) => {
-    grid = heroGrid(glHost, CARDS.map((_, i) => thumb(i * 5 + 1)), CARDS);
+    grid = heroGrid(glHost, WALL.map(([, slug]) => img(slug, "sm")), CARDS);
     copyEnd();
     // Same start as before (0.98s after init) unless the chunk arrived later than that.
     grid?.intro(reduced ? 0 : Math.max(0, 0.98 - (performance.now() - t0) / 1000));

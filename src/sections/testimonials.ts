@@ -1,13 +1,14 @@
 import gsap from "gsap";
 import { rhHeading } from "../lib/ui";
 import { splitLines } from "../lib/reveal";
+import { img } from "../lib/photos";
 import "./testimonials.css";
 
-// Placeholder content (our own). Replace with real quotes when available.
+// Demo quotes (fictional clients), one per niche.
 const ITEMS = [
-  { quote: "Peguei três animações da biblioteca, troquei as cores e o site do cliente ficou pronto numa tarde. O código é limpo o bastante para eu mexer sem medo.", name: "Ana Ribeiro", role: "Fundadora, Estúdio Norte", initials: "AR", hue: 18, brand: "NORTE" },
-  { quote: "O que mais me convenceu foi o cuidado com os detalhes: easing, tempo e a forma como tudo se comporta quando o usuário rola rápido. Parece feito à mão, por alguém que se importa com cada quadro.", name: "Bruno Matos", role: "Diretor de criação, Faixa Preta", initials: "BM", hue: 210, brand: "FAIXA·PRETA" },
-  { quote: "Uso direto no meu agente de código. Ele entende os componentes, adapta para React e entrega uma animação que funciona de primeira, sem eu precisar corrigir.", name: "Carla Souza", role: "Desenvolvedora front-end sênior", initials: "CS", hue: 140, brand: "csouza.dev" },
+  { quote: "A gente estava nervosa com as fotos e ela deixou tudo leve. Hoje olho o álbum e lembro do cheiro das flores, da música, de quem estava do lado. É exatamente o nosso dia.", name: "Marina Alves", role: "Casou em Gramado, 2026", photo: "ava-04", brand: "Casamento" },
+  { quote: "Precisava de fotos novas para o lançamento da coleção e recebi uma campanha inteira. A direção de arte, a luz e a edição deram ao produto o valor que a gente sabia que ele tinha, e as vendas na primeira semana mostraram isso.", name: "Rafael Costa", role: "Fundador, Atelier Vento", photo: "ava-01", brand: "Marca" },
+  { quote: "Nunca gostei de me ver em foto. Saí do ensaio rindo e, quando a galeria chegou, mandei para a família inteira. Primeira vez que me reconheço numa imagem.", name: "Júlia Prado", role: "Ensaio pessoal, Curitiba", photo: "ava-05", brand: "Retrato" },
 ];
 
 const arrow = (dir: "l" | "r") =>
@@ -17,7 +18,7 @@ export const testimonialsHTML = `
 <section id="testimonials" class="testi" data-theme="light">
   <div class="container testi__grid">
     <div class="testi__side">
-      ${rhHeading(["Quem usa vive", "de entregar."], "h2-lg").replace("<h2", "<h2 data-rh")}
+      ${rhHeading(["Quem já viveu", "a experiência."], "h2-lg").replace("<h2", "<h2 data-rh")}
       <div class="testi__nav">
         <button class="testi__btn" data-dir="-1" aria-label="Depoimento anterior">${arrow("l")}</button>
         <button class="testi__btn" data-dir="1" aria-label="Próximo depoimento">${arrow("r")}</button>
@@ -28,7 +29,7 @@ export const testimonialsHTML = `
         ${ITEMS.map((t, i) => `<p class="testi__quote" ${i ? 'aria-hidden="true"' : ""}><span class="testi__indent" aria-hidden="true"></span>${t.quote}</p>`).join("")}
       </blockquote>
       <figcaption class="testi__cap">
-        <div class="testi__avatar">${ITEMS.map((t, i) => `<span style="--h:${t.hue};opacity:${i ? 0 : 1}">${t.initials}</span>`).join("")}</div>
+        <div class="testi__avatar">${ITEMS.map((t, i) => `<span style="opacity:${i ? 0 : 1}"><img src="${img(t.photo, "sm")}" alt=""/></span>`).join("")}</div>
         <div class="testi__who">
           <div class="swap testi__name">${ITEMS.map((t) => `<span>${t.name}</span>`).join("")}</div>
           <div class="swap testi__role">${ITEMS.map((t) => `<span>${t.role}</span>`).join("")}</div>

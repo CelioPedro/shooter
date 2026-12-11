@@ -19,8 +19,9 @@
 .hero__clients li { overflow: hidden; color: var(--foreground-reading); opacity: .9; transition: opacity .3s; }
 .hero__clients li:hover { opacity: 1; }
 .hero__clients li > span { display: block; line-height: 1; }
-.w1 { font-weight: 300; letter-spacing: .18em; font-size: 15px; } .w1 b { font-weight: 700; }
-.w2 { font-family: Georgia, serif; font-style: italic; font-size: 20px; }
-.w3 { font-weight: 800; font-size: 22px; letter-spacing: -.04em; }
-.w4 { display: block; font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .1em; }
-.w5 { font-weight: 600; font-size: 16px; letter-spacing: .3em; } .w5 i { color: var(--brand); font-style: normal; }
+/* Stats: number on top (display serif), label underneath; thin dividers between. */
+.hero__clients li > span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; line-height: 1.2; color: var(--foreground-reading); white-space: nowrap; }
+.hero__clients b { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -0.01em; color: var(--foreground); }
+.hero__clients li + li { padding-left: 24px; border-left: 1px solid var(--border); }
+.hero__proof b { font-weight: 600; color: var(--foreground); }
+.hero__proof img { object-fit: cover; }

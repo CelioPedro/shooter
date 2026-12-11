@@ -8,14 +8,15 @@
 
 .testi__fig { grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 32px; }
 .testi__quotes { display: grid; }
-.testi__quote { grid-area: 1 / 1; font-size: var(--fs-quote); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+.testi__quote { grid-area: 1 / 1; font-family: var(--font-display); font-size: calc(var(--fs-quote) * 1.12); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
 .testi__indent { display: inline-block; width: 4em; }
 
 .testi__cap { display: flex; align-items: center; gap: 16px; }
-.testi__avatar { position: relative; width: 56px; height: 56px; flex-shrink: 0; overflow: hidden; }
-.testi__avatar > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 16px; font-weight: 600; color: #fff; background: linear-gradient(140deg, hsl(var(--h) 55% 45%), hsl(var(--h) 40% 22%)); }
+.testi__avatar { position: relative; width: 56px; height: 56px; flex-shrink: 0; overflow: hidden; border-radius: 50%; }
+.testi__avatar > span { position: absolute; inset: 0; }
+.testi__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .testi__who { display: flex; flex-direction: column; }
 .testi__name { font-size: 16px; font-weight: 500; line-height: 24px; }
 .testi__role { font-size: 14px; line-height: 20px; color: var(--foreground-muted); }
-.testi__brand { margin-left: auto; display: grid; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: var(--foreground-muted); }
+.testi__brand { margin-left: auto; display: grid; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--foreground-muted); }
 .testi__brand > span { grid-area: 1 / 1; text-align: right; transition: color .3s cubic-bezier(.16, 1, .3, 1); }

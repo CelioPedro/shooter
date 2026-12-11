@@ -1,3 +1,4 @@
+import { whatsappHref } from "../lib/site";
 import gsap from "gsap";
 import type Lenis from "lenis";
 import "./header.css";
@@ -14,36 +15,37 @@ const markSvg = (pass: string) =>
 export const headerHTML = `
 <div class="strip" data-theme="light">
   <span class="strip__dot" aria-hidden="true"></span>
-  <span>Preços regionais ativos para o Brasil.</span>
-  <span class="strip__muted">66% de desconto na biblioteca e nos kits, aplicado no checkout.</span>
-  <a href="#precos">Ver preços</a>
+  <span>Agenda 2027 aberta.</span>
+  <span class="strip__muted">Restam 9 datas de casamento entre março e novembro.</span>
+  <a href="#contato">Consultar minha data</a>
 </div>
 <header class="hdr" data-pad="top" data-theme="dark">
   <div class="hdr__bar">
-    <a class="hdr__logo" href="/" aria-label="Shooter — início">
+    <a class="hdr__logo" href="/" aria-label="Âmbar — início">
       <span class="hdr__mark">${markSvg("brand")}${markSvg("fg")}</span>
-      <span class="hdr__word">Shooter</span>
-      <span class="hdr__by">motion lab</span>
+      <span class="hdr__word">Âmbar</span>
+      <span class="hdr__by">fotografia &amp; edição</span>
     </a>
     <nav class="hdr__nav" aria-label="Principal">
-      <a href="#biblioteca">Biblioteca</a>
-      <a href="#kits">Kits<span class="hdr__new">Novo</span></a>
-      <a href="#aprender">Aprender</a>
-      <a href="#docs">Docs</a>
-      <a href="#precos">Preços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#edicao">Edição<span class="hdr__new">Presets</span></a>
+      <a href="#processo">Processo</a>
+      <a href="#investimento">Investimento</a>
     </nav>
     <div class="hdr__actions">
-      <a class="login" href="#entrar">Entrar</a>
-      <a class="btn btn--brand btn--sm" href="#acesso">Quero acesso</a>
+      <a class="login" href="${whatsappHref()}">WhatsApp</a>
+      <a class="btn btn--brand btn--sm" href="#contato">Agendar conversa</a>
     </div>
     <button class="hdr__burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="hdr-menu"><span></span><span></span></button>
   </div>
 </header>
   <div class="hdr__menu" id="hdr-menu" hidden>
     <nav aria-label="Menu">
-      ${["Biblioteca", "Kits", "Aprender", "Docs", "Preços", "Entrar"].map((l) => `<a href="#${l.toLowerCase()}">${l}</a>`).join("")}
+      ${[["Portfólio", "portfolio"], ["Serviços", "servicos"], ["Edição", "edicao"], ["Processo", "processo"], ["Investimento", "investimento"], ["Contato", "contato"]]
+        .map(([l, id]) => `<a href="#${id}">${l}</a>`).join("")}
     </nav>
-    <a class="btn btn--brand" href="#acesso">Quero acesso</a>
+    <a class="btn btn--brand" href="#contato">Agendar conversa</a>
   </div>`;
 
 const PAD_AT = 54; // bar turns into the inset pill once the strip is gone

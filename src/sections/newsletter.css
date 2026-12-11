@@ -9,7 +9,11 @@
 .news__inner { position: relative; padding-block: 160px; }
 .news__card { margin-inline: auto; max-width: calc(36rem + 112px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 56px; border: 1px solid rgb(238 238 238 / .15); background: var(--background); }
 .news__art { margin-bottom: 16px; width: 100%; height: 220px; max-width: 280px; display: flex; align-items: center; justify-content: center; }
-.news__art .iso { width: 100%; height: 100%; overflow: visible; }
+.news__pack { position: relative; }
+.news__pack img { position: absolute; left: 50%; top: 50%; width: 150px; height: 190px; object-fit: cover; border: 6px solid #f3efe8; box-shadow: 0 12px 30px rgb(0 0 0 / .35); transform: translate(-50%, -50%) translateX(calc((var(--i) - 1) * 64px)) rotate(var(--r)); transition: transform .6s var(--ease-back-out); }
+.news__pack img:nth-child(2) { z-index: 1; }
+.news__card:hover .news__pack img { transform: translate(-50%, -50%) translateX(calc((var(--i) - 1) * 84px)) rotate(calc(var(--r) * 1.4)); }
+.news__anchor { position: absolute; top: 64px; }
 .news__lead { font-size: 16px; line-height: 24px; color: var(--foreground-muted); width: 100%; max-width: 574px; }
 .news__form { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 24px; text-align: left; }
 .news__form input[type=email] { padding: 16px 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; font: inherit; font-size: 18px; color: var(--foreground); outline: none; }

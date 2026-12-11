@@ -1,23 +1,27 @@
-/* Design tokens. Values measured on the reference at 1440px; brand colour and type family are our own. */
+/* Design tokens. Sizes measured on the reference at 1440px; palette and type are our own (Âmbar — fotografia & edição). */
 @import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 :root {
   /* surfaces */
-  --dark: #141314;
-  --light: #eeeeee;
+  --dark: #15120f;
+  --light: #f3efe8;
   --background: var(--dark);
   --foreground: var(--light);
-  --foreground-muted: #8a898a;
-  --foreground-reading: #cfcecf;
-  --surface: #2a292a;
-  --surface-hover: #353435;
-  --border: rgb(238 238 238 / 0.12);
+  --foreground-muted: #8f877c;
+  --foreground-reading: #d9d2c7;
+  --surface: #2a251f;
+  --surface-hover: #363029;
+  --border: rgb(243 239 232 / 0.12);
 
-  /* brand (own) */
-  --brand: #ff4f12;
-  --brand-ink: #141314;
+  /* brand (own): terracota */
+  --brand: #c8734a;
+  --brand-hover: #d4855f;
+  --brand-ink: #15120f;
 
   /* type */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fs-body: 18px;
   --fs-small: 14px;
@@ -50,9 +54,9 @@
 [data-theme="light"] {
   --background: var(--light);
   --foreground: var(--dark);
-  --foreground-muted: #696869;
-  --foreground-reading: #403f40;
-  --surface: #d5d5d5;
-  --surface-hover: #c9c9c9;
-  --border: rgb(0 0 0 / 0.12);
+  --foreground-muted: #6f675d;
+  --foreground-reading: #3e3831;
+  --surface: #e2dcd1;
+  --surface-hover: #d7d0c3;
+  --border: rgb(21 18 15 / 0.12);
 }

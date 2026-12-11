@@ -1,10 +1,21 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { rhHeading, rollBtn } from "../lib/ui";
-import { thumb } from "../lib/thumbs";
+import { img } from "../lib/photos";
 import "./sites.css";
 
-const SITES = ["Atelier Lume", "Porto Studio", "Nave Records", "Casa Verde", "Brasa Café", "Faixa Preta", "Maré Lab", "Ponto Norte"];
+// Featured stories: one full job per card, the three niches alternating. [tag, title, meta, photo]
+const STORIES: [string, string, string, string][] = [
+  ["Casamento", "Ana & Léo na serra", "Gramado, RS · 640 fotos", "cas-07"],
+  ["Ensaio", "Clara & Teo no fim de tarde", "Curitiba, PR · 120 fotos", "ret-06"],
+  ["Marca", "Atelier Vento, coleção Verão", "Campanha · 48 fotos", "mar-11"],
+  ["Casamento", "Bia & Davi em casa", "Morretes, PR · 520 fotos", "cas-10"],
+  ["Retrato", "Helena, retrato autoral", "Estúdio · 35 fotos", "ret-02"],
+  ["Gastronomia", "Casa Brasa, novo cardápio", "Curitiba, PR · 60 fotos", "mar-09"],
+  ["Casamento", "Lu & Rô, cerimônia íntima", "Antonina, PR · 380 fotos", "cas-06"],
+  ["Produto", "Lumi Skin, linha Essencial", "E-commerce · 72 fotos", "mar-13"],
+];
+const SITES = STORIES.map(([, title]) => title);
 
 // Slot k (cards above the front one are negative): offsets measured on the reference stack.
 const Y = [0, 108, 189.432, 251.567, 299.577];
@@ -17,11 +28,12 @@ const pose = (k: number) => ({ y: Math.sign(k) * Y[Math.abs(k)] * F, scale: 0.88
 export const sitesHTML = `
 <section id="sites" class="sites" data-theme="light">
   <div class="sites__head">
-    ${rhHeading(["Estes sites foram", "feitos com o Shooter"], "h2 sites__title").replace("<h2", "<h2 data-rh")}
-    ${rollBtn("Ver todos os sites", { cls: "btn" })}
+    ${rhHeading(["Histórias contadas", "do começo ao fim"], "h2 sites__title").replace("<h2", "<h2 data-rh")}
+    ${rollBtn("Ver portfólio completo", { cls: "btn", href: "#portfolio" })}
   </div>
   <div class="sites__stage" aria-roledescription="carrossel">
-    ${SITES.map((s, i) => `<button class="sites__card" aria-label="${s}"><img src="${thumb(i + 3, 1280, 800)}" alt="" draggable="false"/><span class="sites__shade"></span></button>`).join("")}
+    ${STORIES.map(([tag, title, meta, photo]) => `<button class="sites__card" aria-label="${title}"><img src="${img(photo)}" alt="" draggable="false" loading="lazy" decoding="async"/>
+      <span class="sites__cap"><span class="sites__tag">${tag}</span><span class="sites__name">${title}</span><span class="sites__meta">${meta}</span></span><span class="sites__shade"></span></button>`).join("")}
   </div>
 </section>`;
 

@@ -88,7 +88,7 @@ void main(){
   gl_FragColor = vec4(col * al, al);
 }`;
 
-/** 256² paint: soft fbm blobs through a cream → orange → brand → ember ramp (our palette). */
+/** 256² paint: soft fbm blobs through a cream → sand → terracotta → ember ramp (our palette). */
 function paintTexture() {
   const N = 256, cv = document.createElement("canvas"); cv.width = cv.height = N;
   const ctx = cv.getContext("2d")!, img = ctx.createImageData(N, N);
@@ -101,7 +101,7 @@ function paintTexture() {
     const a = g(xi, yi), b = g(xi + 1, yi), c = g(xi, yi + 1), d = g(xi + 1, yi + 1);
     return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; };
   // darker than a plain gradient: ember and brand take ~60% of the paint, cream the highlights (matched by eye to the reference's tone)
-  const ramp: [number, number[]][] = [[0, [40, 10, 4]], [0.18, [120, 28, 6]], [0.38, [255, 79, 18]], [0.6, [255, 150, 96]], [0.8, [255, 236, 222]], [1, [255, 248, 242]]];
+  const ramp: [number, number[]][] = [[0, [36, 16, 8]], [0.18, [104, 44, 22]], [0.38, [200, 115, 74]], [0.6, [226, 164, 127]], [0.8, [243, 228, 212]], [1, [250, 245, 238]]];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const u = x / N, v = y / N;
     let h = 0.55 * vn(u, v, 3) + 0.3 * vn(u + 0.3, v + 0.7, 6) + 0.15 * vn(u + 0.1, v + 0.4, 12);
@@ -137,7 +137,7 @@ export function orb(canvas: HTMLCanvasElement): Orb | null {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
   const U = (n: string) => gl.getUniformLocation(prog, n);
   const u = { time: U("uTime"), px: U("uPx"), stir: U("uStir"), grain: U("uGrain"), view: U("uView"), rim: U("uRim"), rings: U("uRings") };
-  gl.uniform1i(U("uPaint"), 0); gl.uniform1f(u.grain, 0.35); gl.uniform3f(u.rim, 1, 0.31, 0.07);
+  gl.uniform1i(U("uPaint"), 0); gl.uniform1f(u.grain, 0.35); gl.uniform3f(u.rim, 0.78, 0.45, 0.29);
 
   const st = { stir: 0, view: [...VIEWS[0]] };
   const rings = new Float32Array(12); let nextRing = 0;

@@ -14,7 +14,7 @@ import gsap from "gsap";
  */
 
 const LENS = new THREE.Vector4(0.12, 0.07, 0.035, 0.03);
-const BG = new THREE.Color(20 / 255, 19 / 255, 20 / 255);
+const BG = new THREE.Color(21 / 255, 18 / 255, 15 / 255);
 const COLS = 4, ROWS = 3, SLOT_W = 640, SLOT_H = 444;
 const MEDIA = { x0: 51 / SLOT_W, y0: 53 / SLOT_H, x1: 589 / SLOT_W, y1: 391 / SLOT_H }; // from the top
 
@@ -77,9 +77,12 @@ async function buildAtlas(images: string[], names: string[]) {
   imgs.forEach((im, i) => {
     const x = (i % COLS) * SLOT_W, y = Math.floor(i / COLS) * SLOT_H;
     const mx = x + MEDIA.x0 * SLOT_W, my = y + MEDIA.y0 * SLOT_H, mw = (MEDIA.x1 - MEDIA.x0) * SLOT_W, mh = (MEDIA.y1 - MEDIA.y0) * SLOT_H;
-    ctx.fillStyle = "#f2f2ef"; ctx.fillRect(mx, my, mw, mh);
-    if (im.naturalWidth) ctx.drawImage(im, mx, my, mw, mh);
-    ctx.fillStyle = "#e9e8e6"; ctx.font = `500 20px "Geist Variable", sans-serif`; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#2a251f"; ctx.fillRect(mx, my, mw, mh);
+    if (im.naturalWidth) { // cover-crop photos into the media box
+      const k = Math.max(mw / im.naturalWidth, mh / im.naturalHeight), sw = mw / k, sh = mh / k;
+      ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, mx, my, mw, mh);
+    }
+    ctx.fillStyle = "#ece6dc"; ctx.font = `500 20px "Geist Variable", sans-serif`; ctx.textBaseline = "alphabetic";
     ctx.fillText(names[i], mx, y + 423);
   });
   return cv;

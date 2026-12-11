@@ -1,4 +1,5 @@
-.ship { --ss-w: 576px; --ss-h: calc(var(--ss-w) * 0.628); padding: 160px 0; overflow: hidden; }
+.ship__anchor { position: absolute; top: 64px; }
+.ship { position: relative; --ss-w: 576px; --ss-h: calc(var(--ss-w) * 0.628); padding: 160px 0; overflow: hidden; }
 .ship__head { display: flex; flex-direction: column; gap: 16px; }
 .ship__lead { max-width: 40rem; }
 .ship__stage { position: relative; margin-top: 175px; height: calc(var(--ss-h) + 336px); cursor: grab; user-select: none; touch-action: pan-y; }

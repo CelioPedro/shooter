@@ -2,40 +2,43 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { rhHeading, rollBtn } from "../lib/ui";
 import { orb } from "../lib/orb";
+import { img } from "../lib/photos";
 import "./agentic.css";
 
-// Integration tabs: each turns the orbit of labels and rolls the orb to another view of its painting.
+// Process steps: each tab turns the orbit of labels and rolls the orb to another view of its painting.
+// Three steps keep the orbit's 120° spacing and the orb's three views.
 const TOOLS = [
-  { name: "Claude Code", icon: `<path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z"/>`,
-    text: "Rode uma vez no terminal, entre com sua conta Shooter e peça o que precisar.", cta: "Copiar comando", tag: "button" },
-  { name: "Cursor", icon: `<path d="M8 1 14 4.5v7L8 15 2 11.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 8 14 4.5M8 8v7M8 8 2 4.5" stroke="currentColor" stroke-width="1.4"/>`,
-    text: "Um clique adiciona o servidor ao Cursor; depois é só entrar com sua conta Shooter.", cta: "Adicionar ao Cursor", tag: "a" },
-  { name: "VS Code", icon: `<path d="M11.5 1.5 14.5 3v10l-3 1.5L4 9 1.5 11 .5 10.3V5.7L1.5 5 4 7Z" fill="none" stroke="currentColor" stroke-width="1.3"/>`,
-    text: "Um clique adiciona o servidor ao VS Code; depois é só entrar com sua conta Shooter.", cta: "Adicionar ao VS Code", tag: "a" },
+  { name: "01 Conversa", icon: `<path d="M2 3h12v8H7l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,
+    text: "Uma chamada de 30 minutos para entender a história, o lugar e o que não pode faltar. Você recebe um roteiro de luz e horários pensado para o seu dia.", cta: "Agendar conversa", tag: "a", href: "#contato" },
+  { name: "02 O dia", icon: `<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.7 10.6 6M14.3 8 9.4 8.5M11 13.4 8.3 9.6M3.6 12.4 6.6 9M2 6.3 6.8 7" stroke="currentColor" stroke-width="1.2"/>`,
+    text: "Direção leve, sem poses forçadas. Chego antes, conheço o espaço e fotografo o que acontece, com segundo fotógrafo quando o dia pede.", cta: "Ver um dia completo", tag: "a", href: "#portfolio" },
+  { name: "03 Entrega", icon: `<rect x="1.8" y="3" width="12.4" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 11.5 3.5-3.5 2.5 2.5 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10.6" cy="5.9" r="1" />`,
+    text: "Prévia com 30 fotos em 48 horas. Galeria online completa, editada à mão, em até 30 dias para ensaios e 45 para casamentos.", cta: "Ver exemplo de galeria", tag: "a", href: "#portfolio" },
 ];
 const icon = (t: (typeof TOOLS)[number], cls = "") => `<svg class="${cls}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${t.icon}</svg>`;
 
 export const agenticHTML = `
 <section id="agentic" class="agt" data-theme="dark">
+  <span id="processo" class="agt__anchor" aria-hidden="true"></span>
   <div class="container agt__grid">
     <div class="agt__copy">
-      ${rhHeading(["Feito para", "codar com agentes."], "h2-lg agt__title").replace("<h2", "<h2 data-rh")}
+      ${rhHeading(["Do primeiro café", "à galeria entregue."], "h2-lg agt__title").replace("<h2", "<h2 data-rh")}
       <div class="agt__tools">
         <div class="agt__tabs" role="tablist">
           <span class="agt__pill"></span>
-          ${TOOLS.map((t, i) => `<button class="agt__tab" role="tab" aria-selected="${i === 0}">${icon(t, "agt__ico")}<span>${t.name}</span></button>`).join("")}
+          ${TOOLS.map((t, i) => `<button class="agt__tab" role="tab" aria-selected="${i === 0}">${icon(t, "agt__ico")}<span>${t.name.replace(/^\d+ /, "")}</span></button>`).join("")}
         </div>
-        <button class="agt__help" aria-label="Como funciona"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6a2 2 0 1 1 2.8 1.8C8.3 8 8 8.4 8 9v.5"/><circle cx="8" cy="12" r=".6" fill="currentColor"/></svg></button>
+        <button class="agt__help" aria-label="Dúvidas sobre o processo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6a2 2 0 1 1 2.8 1.8C8.3 8 8 8.4 8 9v.5"/><circle cx="8" cy="12" r=".6" fill="currentColor"/></svg></button>
       </div>
       <div class="agt__panels">
         ${TOOLS.map((t, i) => `<div class="agt__panel"${i ? ' style="opacity:0;visibility:hidden"' : ""}>
           <p class="lead muted">${t.text}</p>
-          ${rollBtn(t.cta, { cls: "btn btn--sm", tag: t.tag })}
+          ${rollBtn(t.cta, { cls: "btn btn--sm", tag: t.tag, href: t.href })}
         </div>`).join("")}
       </div>
       <figure class="agt__quote">
-        <blockquote class="lead">“O Shooter virou parte do meu fluxo. A biblioteca cresce toda semana, tudo é bem desenhado e fácil de ajustar — e ainda conversa com meu agente. Virou o primeiro lugar onde procuro quando um projeto pede movimento.”</blockquote>
-        <figcaption><span class="agt__logo" aria-hidden="true">LV</span><span><strong>Lia Valente</strong><span class="muted">Fundadora, Estúdio Valente</span></span></figcaption>
+        <blockquote class="lead">“Planejamos cada horário juntos e, no dia, nem percebemos a câmera. A prévia chegou dois dias depois e a gente chorou de novo vendo as fotos.”</blockquote>
+        <figcaption><img class="agt__logo" src="${img("ret-07", "sm")}" alt="" /><span><strong>Ana & Léo</strong><span class="muted">Casamento na serra, 2026</span></span></figcaption>
       </figure>
     </div>
     <div class="agt__orbit">

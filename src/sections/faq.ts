@@ -1,17 +1,18 @@
 import gsap from "gsap";
 import { rhHeading, rollBtn } from "../lib/ui";
 import { splitLines } from "../lib/reveal";
+import { whatsappHref } from "../lib/site";
 import "./faq.css";
 
 const QA = [
-  ["Posso usar em projetos comerciais e de clientes?", "Sim. A licença cobre sites seus e de clientes, sem limite de projetos. Só não vale revender os componentes como biblioteca."],
-  ["Como funciona o preço para estúdios?", "O plano Estúdio é por assento, de 2 a 20. Cada assento depois do primeiro sai 10% mais barato, até 40% de desconto. Dá para adicionar ou remover assentos quando quiser, e a cobrança se ajusta no ciclo seguinte. Todos os assentos compartilham a mesma conta, os mesmos favoritos e o mesmo acesso ao servidor MCP."],
-  ["O que acontece com o que já publiquei se eu cancelar?", "Tudo o que você já colocou em produção continua funcionando. Você só perde acesso a componentes novos e atualizações."],
-  ["Qual é a política de reembolso?", "Se não for o que você esperava, peça o reembolso em até 14 dias e devolvemos o valor integral."],
-  ["Funciona com Next.js App Router e Nuxt?", "Funciona. Os componentes limpam tudo ao desmontar, respeitam movimento reduzido e são seguros com SSR e StrictMode."],
-  ["Funciona com o meu agente de IA?", "Sim. O servidor MCP entrega o código-fonte real ao agente, então o que ele escreve roda de primeira."],
-  ["Existe uma versão gratuita?", "Existe: 22 componentes completos em React, Vue e HTML, e um novo toda semana no seu e-mail."],
-  ["Assinantes têm desconto nos Kits?", "Têm. Assinantes da biblioteca pagam menos em qualquer Kit, aplicado automaticamente no checkout."],
+  ["Com quanto tempo de antecedência devo reservar?", "Casamentos costumam ser reservados de 8 a 14 meses antes. Ensaios e trabalhos para marcas, com 2 a 4 semanas. Se a sua data estiver próxima, vale perguntar mesmo assim."],
+  ["Como funciona o pagamento?", "Fechamos com contrato e um sinal de 30% para reservar a data. O restante pode ser parcelado em até 10 vezes no cartão e precisa estar quitado até o dia do evento ou da sessão. Ensaios também podem ser pagos via Pix. Para marcas, emito nota fiscal e aceito faturamento em 30 dias depois da entrega."],
+  ["Quantas fotos eu recebo?", "Depende do pacote: em média de 600 a 800 em um casamento de 10 horas e 60 em um ensaio completo. Entrego só as melhores, todas editadas."],
+  ["Em quanto tempo recebo as fotos?", "A prévia chega em 48 horas. A galeria completa leva até 30 dias para ensaios e até 45 para casamentos."],
+  ["Você atende fora de Curitiba?", "Atendo todo o Brasil e também no exterior. Para viagens, somo deslocamento e hospedagem ao pacote, sem taxa extra."],
+  ["Vou receber os arquivos RAW?", "Nos meus trabalhos, não: a edição faz parte da assinatura. No serviço de edição para fotógrafos, claro, os arquivos são todos seus."],
+  ["Posso usar as fotos nas redes da minha marca?", "Pode. Todo pacote para marcas inclui licença de uso por 2 anos em redes, site e e-commerce. Mídia paga e impressa entram como extra."],
+  ["E se chover no dia do ensaio?", "Remarcamos sem custo, ou aproveitamos a chuva se você topar. Já saíram fotos lindas assim."],
 ];
 
 const icon = `<svg class="macc__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg>`;
@@ -22,9 +23,9 @@ export const faqHTML = `
   ${gooFilter}
   <div class="container faq__grid">
     <div class="faq__intro">
-      ${rhHeading(["Perguntas,", "respondidas."], "h2-lg").replace("<h2", "<h2 data-rh")}
-      <p data-lines>As que aparecem logo antes da compra. A lista completa está na página de FAQ.</p>
-      ${rollBtn("Ver todas as perguntas", { cls: "btn btn--brand btn--sm" })}
+      ${rhHeading(["Dúvidas", "frequentes."], "h2-lg").replace("<h2", "<h2 data-rh")}
+      <p data-lines>As que mais aparecem antes de fechar. Se faltar alguma, é só me chamar.</p>
+      ${rollBtn("Falar no WhatsApp", { cls: "btn btn--brand btn--sm", href: whatsappHref() })}
     </div>
     <div class="faq__list-col">
       <div class="macc">

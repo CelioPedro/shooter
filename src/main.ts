@@ -1,7 +1,7 @@
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/skeleton.css";
-import { initScroll } from "./lib/scroll";
+import { initScroll, initAnchors } from "./lib/scroll";
 import { revealHeadings, revealLines } from "./lib/reveal";
 import { headerHTML, initHeader } from "./sections/header";
 import { SLOTS, slotHTML } from "./sections/skeleton";
@@ -41,6 +41,7 @@ app.innerHTML = `${headerHTML}<main>${SLOTS.filter((s) => s.id !== "footer")
 const start = () => {
   const lenis = initScroll();
   initHeader(lenis);
+  initAnchors(lenis);
   Object.values(BUILT).forEach((b) => b.init());
   initFooter();
   revealHeadings();

@@ -1,5 +1,5 @@
 .foot { position: relative; z-index: 1; padding: 0 32px 32px; background: var(--dark); }
-.foot__card { position: relative; overflow: hidden; padding: 48px; background: var(--background); color: var(--foreground); --foreground-muted: #696869; }
+.foot__card { position: relative; overflow: hidden; padding: 48px; background: var(--background); color: var(--foreground); --foreground-muted: #6f675d; }
 .foot__bar { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; font-family: ui-monospace, Menlo, monospace; font-size: 13.74px; color: var(--foreground-muted); }
 .foot__ticker, .foot__ask { display: flex; align-items: center; gap: 12px; }
 .foot__chip { padding: 6px 12px; color: var(--foreground); }

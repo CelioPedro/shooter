@@ -1,11 +1,17 @@
 import gsap from "gsap";
 import { rhHeading } from "../lib/ui";
-import { thumb } from "../lib/thumbs";
+import { img } from "../lib/photos";
 import "./shipped.css";
 
-const NAMES = ["Pílula de dados", "Preloader líquido", "Revelar forma", "Grade magnética", "Texto embaralhado", "Cursor elástico", "Menu em cortina", "Galeria em arco",
-  "Contador rolante", "Marquee duplo", "Botão ímã", "Cartão 3D", "Linha do tempo", "Hero de partículas", "Scroll horizontal", "Máscara de vídeo",
-  "Abas deslizantes", "Pilha de fotos", "Lupa", "Ticker infinito"];
+// Recent work: [label, photo]. Mixed niches, in delivery order.
+const WORK: [string, string][] = [
+  ["Ana & Léo · Serra Gaúcha", "cas-01"], ["Júlia · Retrato", "ret-01"], ["Ateliê Ouro · Perfumes", "mar-02"], ["Bia & Davi · Festa", "cas-09"],
+  ["Clara & Teo · Ensaio", "ret-06"], ["Casa Brasa · Cardápio", "mar-06"], ["Marina · Making of", "cas-13"], ["Rafael · Estúdio", "ret-09"],
+  ["Atelier Vento · Editorial", "mar-10"], ["Lu & Rô · Brinde", "cas-11"], ["Nina · Luz natural", "ret-03"], ["Relojoaria Norte · Produto", "mar-01"],
+  ["Gabi & Caio · Preto e branco", "cas-05"], ["Lia & Tom · Ensaio", "ret-07"], ["Lumi Skin · Linha rosa", "mar-12"], ["Vila Pinho · Recepção", "cas-12"],
+  ["Sofia · Retrato", "ret-04"], ["Padaria Trigo · Cardápio", "mar-07"], ["Pedro · Noivo", "cas-02"], ["Lumi Skin · Maquiagem", "mar-14"],
+];
+const NAMES = WORK.map(([n]) => n);
 const N = NAMES.length;
 
 /*
@@ -34,15 +40,16 @@ const arrow = (d: string) => `<svg viewBox="0 0 16 16" fill="none" stroke="curre
 
 export const shippedHTML = `
 <section id="shipped" class="ship" data-theme="dark">
+  <span id="portfolio" class="ship__anchor" aria-hidden="true"></span>
   <div class="container ship__head">
-    ${rhHeading(["Acabou de sair"], "h2").replace("<h2", "<h2 data-rh")}
-    <p class="lead muted ship__lead" data-lines>187 componentes e contando. Clique em um para ver de perto.</p>
+    ${rhHeading(["Trabalhos recentes"], "h2").replace("<h2", "<h2 data-rh")}
+    <p class="lead muted ship__lead" data-lines>Casamentos, ensaios e campanhas entregues nos últimos meses. Arraste ou use as setas.</p>
   </div>
   <div class="container">
     <div class="ship__stage">
       ${NAMES.map((n, i) => `<a class="ship__card" href="#" aria-label="${n}" draggable="false">
         <span class="ship__plate"></span>
-        <span class="ship__img"><img src="${thumb(i * 7 + 2)}" alt="" draggable="false"/></span>
+        <span class="ship__img"><img src="${img(WORK[i][1], "sm")}" alt="" draggable="false" loading="lazy"/></span>
         <span class="ship__shade"></span>
         <span class="ship__label"><span><span>${n}</span></span></span>
       </a>`).join("")}

@@ -30,23 +30,28 @@
   .hero__ctas { margin-top: 24px; gap: 8px; }
   .hero__ctas .btn { height: 40px; padding-inline: 12px; }
   .hero__clients { margin-top: 32px; }
-  .hero__clients ul { gap: 12px 20px; }
+  .hero__clients ul { gap: 12px 16px; flex-wrap: nowrap; }
+  .hero__clients li:nth-child(n+4) { display: none; } /* phones: three stats on one row */
+  .hero__clients li + li { padding-left: 16px; }
+  .hero__clients b { font-size: 26px; }
 
   /* Playground: stage first, square */
   .pg { padding: 64px 0; }
   .pg__grid { row-gap: 32px; }
   .pg__stage { grid-column: span 12; grid-row: auto; height: auto; aspect-ratio: 1; }
   .pg__cell { grid-column: span 12; padding: 0; }
-  .pg__title { font-size: var(--fs-h2); line-height: 1.15; }
+  .pg__title { font-size: calc(var(--fs-h2) * 1.3); line-height: 1.08; }
   .pg__intro p { font-size: 16px; line-height: 24px; }
 
   /* Features: swipe rail */
+  /* in-page link targets: land with the section padding still visible */
+  .feat__anchor, .agt__anchor, .ship__anchor, .pricing__anchor, .news__anchor, .pg__anchor { top: 24px; }
   .feat { padding-block: 64px; }
   .feat__inner { gap: 48px; }
   .feat__rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .feat__rail::-webkit-scrollbar { display: none; }
   .feat__card { flex: 0 0 293px; scroll-snap-align: start; padding: 24px; gap: 24px; }
-  .feat__art { height: 150px; }
+  .feat__art { height: 220px; }
 
   /* Agentic: title, orbit, tabs, panel, quote */
   .agt { padding: 64px 0; }
@@ -83,7 +88,8 @@
   /* Pricing: plans swipe */
   .pricing { padding-block: 64px; }
   .pricing__head { flex-direction: column; align-items: flex-start; }
-  .billing { align-items: flex-start; }
+  .billing { align-items: flex-start; max-width: 100%; }
+  .billing__seg button { padding: 10px 12px; font-size: 12px; }
   .plans { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 32px; }
   .plans::-webkit-scrollbar { display: none; }
   .plan { flex: 0 0 calc(100% - 46px); scroll-snap-align: start; padding: 16px; min-height: 0; }
@@ -93,7 +99,15 @@
   /* Newsletter */
   .news__inner { padding-block: 96px; }
   .news__card { padding: 40px 16px; }
-  .news__art { height: 140px; max-width: 200px; }
+  .news__row { flex-direction: column; align-items: stretch; }
+  .news__row .btn { justify-content: center; }
+  .news__art { height: 170px; max-width: 260px; margin-bottom: 24px; }
+  .news__pack img { width: 104px; height: 132px; border-width: 4px; transform: translate(-50%, -50%) translateX(calc((var(--i) - 1) * 52px)) rotate(var(--r)); }
+  /* comfortable tap targets on touch screens */
+  .strip a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .pg-dd__btn { min-height: 36px; }
+  .foot__bottom .flink, .foot__legal a { padding-block: 10px; }
+  .cta__mail a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 
   /* FAQ */
   .faq { padding-block: 64px; }

@@ -6,7 +6,7 @@
   background: var(--light); color: var(--dark);
 }
 .strip__dot { width: 8px; height: 8px; background: var(--brand); }
-.strip__muted { color: #696869; }
+.strip__muted { color: #6f675d; }
 .strip a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(0 0 0 / .35); transition: text-decoration-color .3s var(--ease-power2-out); }
 .strip a:hover { text-decoration-color: currentColor; }
 
@@ -40,8 +40,8 @@
     width .3s var(--ease-power3-out), padding-inline .3s var(--ease-power3-out),
     background-color .3s var(--ease-power3-out), color .3s var(--ease-power3-out);
 }
-.hdr[data-pad="scrolled"] .hdr__bar { background: var(--hdr-surface, #333); }
-.hdr[data-theme="light"] { --hdr-surface: #d5d5d5; --foreground: var(--dark); --foreground-muted: #696869; }
+.hdr[data-pad="scrolled"] .hdr__bar { background: var(--hdr-surface, #2e2923); }
+.hdr[data-theme="light"] { --hdr-surface: #e2dcd1; --foreground: var(--dark); --foreground-muted: #6f675d; }
 
 /* Logo: mark (two stacked passes for the redraw) + wordmark */
 .hdr__logo { grid-column: span 3; display: flex; align-items: flex-end; gap: 8px; position: relative; }
@@ -69,5 +69,10 @@
 .hdr__menu { position: fixed; inset: 0; z-index: 299; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: calc(var(--header-h) + 48px) 16px 32px; background: var(--dark); color: var(--light); }
 .hdr__menu[hidden] { display: none; }
 .hdr__menu nav { display: flex; flex-direction: column; gap: 8px; }
-.hdr__menu nav a { font-size: 32px; font-weight: 500; letter-spacing: var(--tracking-tight); line-height: 1.2; }
+.hdr__menu nav a { font-family: var(--font-display); font-size: 40px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; }
 .hdr__menu .btn { width: 100%; }
+
+/* 1024–1279: five nav items leave no room for the WhatsApp link; the button stays. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hdr__actions .login { display: none; }
+}
