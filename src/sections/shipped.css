@@ -1,0 +1,18 @@
+.ship { --ss-w: 576px; --ss-h: calc(var(--ss-w) * 0.628); padding: 160px 0; overflow: hidden; }
+.ship__head { display: flex; flex-direction: column; gap: 16px; }
+.ship__lead { max-width: 40rem; }
+.ship__stage { position: relative; margin-top: 175px; height: calc(var(--ss-h) + 336px); cursor: grab; user-select: none; touch-action: pan-y; }
+.ship__stage:active { cursor: grabbing; }
+.ship__card { position: absolute; top: 50%; left: 50%; display: block; width: var(--ss-w); height: var(--ss-h); will-change: transform; color: var(--foreground); -webkit-user-drag: none; }
+.ship__plate, .ship__shade { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.ship__plate { background: var(--surface); }
+.ship__shade { background: #000; opacity: 0; pointer-events: none; }
+.ship__img { position: absolute; inset: 0; overflow: hidden; background: var(--surface); }
+.ship__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ship__label { position: absolute; top: 100%; left: 0; right: 0; height: 48px; display: flex; align-items: center; }
+.ship__label > span { display: block; min-width: 0; overflow: hidden; }
+.ship__label > span > span { display: block; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ship__nav { position: absolute; left: 0; right: 0; top: calc(50% + var(--ss-h) / 2 + 128px); z-index: 200; display: flex; justify-content: center; gap: 8px; }
+.ship__btn { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; background: var(--surface); color: var(--foreground); border: 0; cursor: pointer; transition: background-color .3s; }
+.ship__btn:hover { background: var(--surface-hover); }
+.ship__btn svg { width: 16px; height: 16px; }

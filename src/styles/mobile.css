@@ -1,0 +1,139 @@
+/*
+ * Narrow screens (< 1024px, the reference's lg breakpoint). Values measured on the reference at 390×844:
+ * 16px gutter, h1 28.44px, h2 24.2px (22.12px small), lead 17px, sections padded 64px, one column,
+ * features and plans as horizontal swipe rails, footer columns as an accordion.
+ * Loaded after every section stylesheet so these rules win at equal specificity.
+ */
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 16px;
+    --fs-h1: clamp(28.44px, 7.29vw, 48px);
+    --fs-h2-lg: clamp(24.2px, 6.2vw, 36px);
+    --fs-h2: clamp(22.12px, 5.67vw, 32px);
+    --fs-quote: clamp(22.12px, 5.67vw, 32px);
+    --fs-lead: 17px;
+  }
+  .rh-line > .rh-text { white-space: normal; }
+
+  /* Header: logo + burger */
+  .hdr { --hdr-content: 16px; }
+  .hdr[data-pad="scrolled"] { --hdr-pad: 16px; --hdr-content: 16px; }
+  .hdr__bar { display: flex; justify-content: space-between; }
+  .hdr__nav, .hdr__actions { display: none; }
+  .hdr__burger { display: flex; }
+  .hdr.is-menu .hdr__bar { background: transparent; color: var(--light); }
+
+  /* Hero */
+  .hero { min-height: 560px; }
+  .hero__copy { padding: 112px var(--gutter) 0; }
+  .hero__lead { font-size: 17px; line-height: 24.67px; }
+  .hero__ctas { margin-top: 24px; gap: 8px; }
+  .hero__ctas .btn { height: 40px; padding-inline: 12px; }
+  .hero__clients { margin-top: 32px; }
+  .hero__clients ul { gap: 12px 20px; }
+
+  /* Playground: stage first, square */
+  .pg { padding: 64px 0; }
+  .pg__grid { row-gap: 32px; }
+  .pg__stage { grid-column: span 12; grid-row: auto; height: auto; aspect-ratio: 1; }
+  .pg__cell { grid-column: span 12; padding: 0; }
+  .pg__title { font-size: var(--fs-h2); line-height: 1.15; }
+  .pg__intro p { font-size: 16px; line-height: 24px; }
+
+  /* Features: swipe rail */
+  .feat { padding-block: 64px; }
+  .feat__inner { gap: 48px; }
+  .feat__rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .feat__rail::-webkit-scrollbar { display: none; }
+  .feat__card { flex: 0 0 293px; scroll-snap-align: start; padding: 24px; gap: 24px; }
+  .feat__art { height: 150px; }
+
+  /* Agentic: title, orbit, tabs, panel, quote */
+  .agt { padding: 64px 0; }
+  .agt__grid { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
+  .agt__copy { display: contents; }
+  .agt__title { order: 1; }
+  .agt__orbit { order: 2; width: 207px; margin: 72px auto 56px; justify-self: auto; }
+  .agt__tools { order: 3; margin-top: 0; width: 100%; }
+  .agt__tabs { flex: 1; }
+  .agt__panels { order: 4; max-width: none; }
+  .agt__panel p { font-size: 17px; line-height: 24.67px; }
+  .agt__quote { order: 5; margin-top: 56px; max-width: none; }
+
+  /* Shipped: coverflow scaled to a 75% card */
+  .ship { --ss-w: min(576px, 75.4vw); padding: 64px 0; }
+  .ship__stage { margin-top: 48px; height: calc(var(--ss-h) + 207px); }
+  .ship__nav { top: calc(50% + var(--ss-h) / 2 + 72px); }
+
+  /* Sites stack */
+  .sites { --ss-w: min(864px, calc(100vw - 75px)); --ss-h: calc(var(--ss-w) * 0.625); padding-block: 64px; }
+  .sites__head { max-width: none; width: auto; margin-inline: var(--gutter); flex-wrap: nowrap; align-items: flex-start; }
+  .sites__head .btn { height: 40px; padding-inline: 12px; flex-shrink: 0; }
+  .sites__stage { margin-top: 32px; height: calc(var(--ss-h) * 2.1); }
+
+  /* Testimonials */
+  .testi { padding-block: 64px; }
+  .testi__side, .testi__fig { grid-column: span 12; }
+  .testi__side { justify-content: flex-start; }
+  .testi__indent { display: none; }
+  .testi__fig { gap: 40px; }
+  .testi__who { flex: 1; min-width: 0; }
+  .testi__brand { font-size: 14px; }
+
+  /* Pricing: plans swipe */
+  .pricing { padding-block: 64px; }
+  .pricing__head { flex-direction: column; align-items: flex-start; }
+  .billing { align-items: flex-start; }
+  .plans { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 32px; }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan { flex: 0 0 calc(100% - 46px); scroll-snap-align: start; padding: 16px; min-height: 0; }
+  .plan--kits { padding: 0; }
+  .kit { padding: 16px; }
+
+  /* Newsletter */
+  .news__inner { padding-block: 96px; }
+  .news__card { padding: 40px 16px; }
+  .news__art { height: 140px; max-width: 200px; }
+
+  /* FAQ */
+  .faq { padding-block: 64px; }
+  .faq__grid { row-gap: 40px; }
+  .faq__intro, .faq__list-col { grid-column: span 12; }
+  .faq__intro { position: static; }
+  .macc__trigger { padding: 16px; }
+  .macc__panel-inner { padding: 16px 16px 18px; }
+
+  /* CTA */
+  .cta__inner { padding-block: 120px; gap: 24px; padding-inline: var(--gutter); }
+  .cta__actions { flex-wrap: wrap; justify-content: center; }
+  .cta__actions .btn { height: 40px; padding-inline: 12px; }
+
+  /* Footer */
+  .foot { padding: 0 8px 8px; }
+  .foot__card { padding: 24px 16px; }
+  .foot__bar { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 0 24px; }
+  .foot__ticker, .foot__ask { flex-wrap: wrap; gap: 8px; }
+  .foot__clock { display: none; }
+  .foot__main { display: flex; flex-direction: column; gap: 0; padding-block: 24px 40px; }
+  .foot__news { margin-bottom: 40px; }
+  .foot__mark { width: 175px; }
+  .foot__col { gap: 0; border-top: 1px solid rgb(20 19 20 / .12); }
+  .foot__col:last-child { border-bottom: 1px solid rgb(20 19 20 / .12); }
+  .foot__col-h { padding-block: 12px; color: var(--foreground); cursor: pointer; }
+  .foot__col-h i { display: block; position: relative; width: 12px; height: 12px; }
+  .foot__col-h i::before, .foot__col-h i::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: currentColor; transition: transform .4s var(--ease-quart-out); }
+  .foot__col-h i::after { transform: rotate(90deg); }
+  .foot__col-h[aria-expanded="true"] i::after { transform: rotate(0deg); }
+  .foot__col-links { padding-left: 0; }
+  .foot__col-links > :last-child { margin-bottom: 12px; }
+  .foot__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* Phones: the promo strip wraps to two lines and grows; the header follows it (header.ts reads its height). */
+@media (max-width: 639px) {
+  :root { --strip-h: 105px; }
+  .strip { display: block; padding: 32px 16px; text-align: center; }
+  .strip__dot { display: inline-block; margin-right: 8px; }
+  .strip__muted { display: none; }
+  .strip a { margin-left: 8px; }
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capture · circular slider</title>
+    <style>html,body{margin:0;background:#f2f2ef}#demo{position:absolute;left:0;right:0;top:40px;height:calc(100vh - 80px)}</style>
+  </head>
+  <body>
+    <!-- The slider alone at the reference sandbox size (1440×1147), for frame-by-frame comparison. -->
+    <div id="demo"></div>
+    <script type="module">
+      import "/src/sections/playground.css";
+      import "/src/lib/reveal.ts";
+      import { circularSlider } from "/src/lib/circular-slider.ts";
+      const img = (i) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="hsl(${i * 22} 40% 70%)"/></svg>`);
+      circularSlider(document.getElementById("demo"), Array.from({ length: 16 }, (_, i) => img(i)));
+    </script>
+  </body>
+</html>

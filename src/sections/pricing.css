@@ -1,0 +1,59 @@
+.pricing { padding-block: 160px; }
+.pricing__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.pricing__social { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 14px; color: var(--foreground-muted); }
+.avatars { display: flex; }
+.avatars span { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--background); margin-left: -10px; background: linear-gradient(135deg, #8d8c8d, #4a494a); }
+.avatars span:first-child { margin-left: 0; }
+
+/* Billing toggle with a sliding pill (FLIP). */
+.billing { display: flex; flex-direction: column; align-items: flex-end; }
+.billing__seg { position: relative; display: flex; padding: 4px; border: 1px solid var(--border); }
+.billing__seg button { position: relative; z-index: 1; padding: 12px 24px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.74px; color: var(--foreground-muted); transition: color .3s cubic-bezier(.16, 1, .3, 1); }
+.billing__seg button[aria-checked="true"] { color: var(--light); }
+.billing__pill { position: absolute; left: 0; top: 0; background: var(--dark); pointer-events: none; }
+.billing__save { display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; transition: grid-template-rows .5s var(--ease-quart-out), opacity .5s var(--ease-quart-out); }
+.billing__save > div { min-height: 0; }
+.billing__save.is-open { grid-template-rows: 1fr; opacity: 1; }
+.billing__save button { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 13.74px; color: var(--brand); }
+.billing__save .ping { width: 8px; height: 8px; }
+
+/* Cards */
+.plans { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); }
+.plan { padding: 32px; display: flex; flex-direction: column; gap: 24px; min-height: 560px; }
+.plan + .plan { border-left: 1px solid var(--border); }
+.plan--solo { background: #000; color: #fff; --foreground-muted: rgb(255 255 255 / .75); }
+.plan__top { display: flex; justify-content: space-between; align-items: flex-start; font-size: 14px; color: var(--foreground-muted); }
+.plan__badge { padding: 4px 8px; background: rgb(255 255 255 / .15); color: #fff; }
+.plan__art { height: 120px; display: grid; place-items: center; }
+.plan__price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.price { display: flex; align-items: baseline; font-size: var(--fs-h2-lg); font-weight: 500; letter-spacing: var(--tracking-tight); line-height: 1; }
+.price__old { margin-left: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0; text-decoration: line-through; color: var(--foreground-muted); }
+.price__per { margin-left: 4px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--foreground-muted); }
+
+/* Digit roller: a column 0-9 ×3, translated so the target digit shows. */
+.roller { display: inline-flex; flex-direction: column; height: 1em; overflow: hidden; line-height: 1; }
+.roller__col { display: flex; flex-direction: column; will-change: transform; }
+.roller__col span { height: 1em; display: flex; align-items: center; justify-content: center; }
+
+/* Swap text (billed yearly / quarterly): stacked in one grid cell, rolled with translateY 110%. */
+.swap { display: grid; overflow: hidden; }
+.swap > span { grid-area: 1 / 1; white-space: nowrap; will-change: transform; }
+.plan__billed { font-size: 14px; color: var(--foreground-muted); justify-items: end; }
+.plan__free { font-size: 14px; color: var(--brand); }
+.plan__desc { font-size: 14px; color: var(--foreground-muted); }
+.plan ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.plan li.dim { opacity: .6; }
+.plan .roll { margin-top: auto; height: 48px; width: 100%; }
+.plan .btn--ghost { background: #d5d5d5; color: var(--dark); }
+.plan .btn--ghost:hover { background: #c9c9c9; }
+
+.seats { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+.seats button { width: 32px; height: 32px; display: grid; place-items: center; background: #d5d5d5; transition: background-color .2s cubic-bezier(.16, 1, .3, 1), scale .2s cubic-bezier(.16, 1, .3, 1); }
+.seats button:hover { background: #c9c9c9; }
+.seats button:active { scale: .92; }
+.seats button:disabled { opacity: .4; cursor: default; }
+
+.plan--kits { padding: 0; }
+.kit { padding: 32px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.kit + .kit { border-top: 1px solid var(--border); }
+.kit .price { font-size: 30.69px; }

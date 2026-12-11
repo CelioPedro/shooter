@@ -1,0 +1,79 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    color .8s var(--ease-expo-in-out),
+    background-color .8s var(--ease-expo-in-out);
+}
+
+img, svg, canvas, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.container { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+
+.h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1; letter-spacing: var(--tracking-tight); }
+.h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.15; letter-spacing: var(--tracking-tight); }
+.h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+.lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--foreground-reading); }
+.muted { color: var(--foreground-muted); }
+
+/* Buttons: hover uses the reference's back-out spring on transform. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding-inline: 18px;
+  font-size: var(--fs-small); font-weight: 500;
+  background: var(--surface); color: var(--foreground);
+  transition: transform .3s var(--ease-back-out), background-color .3s var(--ease-power2-out);
+}
+.btn:hover { background: var(--surface-hover); }
+.btn:active { transform: scale(.97); }
+.btn--brand { background: var(--brand); color: var(--brand-ink); }
+.btn--brand:hover { background: #ff6a33; }
+.btn--sm { height: 40px; padding-inline: 14px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* ---- Shared motion primitives (values from the reference CSS) ---- */
+
+/* Roll button/link: label is doubled; hover slides both up one line (0.5s expo.out). */
+.roll { display: inline-flex; transition: transform .3s var(--ease-back-out); }
+.roll:active { transform: scale(.97); }
+.roll__face { position: relative; display: block; overflow: hidden; }
+.roll__face > span { display: block; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.roll__face > span + span { position: absolute; left: 0; top: 100%; width: 100%; }
+.roll:hover .roll__face > span { transform: translateY(-100%); }
+
+/* Ping dot (Tailwind's ping: 1s cubic-bezier(0,0,.2,1) infinite, scale 2 + fade at 75%). */
+.ping { position: relative; display: inline-flex; width: 12px; height: 12px; flex-shrink: 0; }
+.ping::before, .ping::after { content: ""; position: absolute; inset: 0; background: var(--brand); }
+.ping::before { opacity: .6; animation: ping 1s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ping { 75%, 100% { opacity: 0; transform: scale(2); } }
+
+/* Line mask used by split-line reveals. */
+.line-mask { display: block; overflow: clip; }
+.line-mask > .line { display: block; will-change: transform; }
+
+/* Heading reveal: each line gets a brand bar and a fg bar that sweep across it. */
+.rh-line { position: relative; display: inline-block; }
+.rh-line > .rh-text { display: block; white-space: nowrap; }
+.rh-line > .rh-bar { position: absolute; inset: -0.1em; display: block; transform: scaleX(1); transform-origin: 100% 50%; pointer-events: none; }
+.rh-line > .rh-bar--brand { background: var(--brand); }
+.rh-line > .rh-bar--fg { background: var(--foreground); }
+.h2-lg { font-size: var(--fs-h2-lg); font-weight: 500; line-height: 1.135; letter-spacing: var(--tracking-tight); }
+section[data-theme], footer[data-theme] { background: var(--background); color: var(--foreground); }

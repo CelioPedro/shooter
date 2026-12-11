@@ -1,0 +1,25 @@
+.faq { padding-block: 128px; }
+.faq__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.faq__intro { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--header-gap) + 16px); align-self: start; transition: top .4s cubic-bezier(.76, 0, .24, 1); }
+html.header-hidden .faq__intro { top: 24px; }
+.faq__intro h2 { max-width: 14ch; }
+.faq__intro p { margin-top: 24px; max-width: 34ch; font-size: 16px; line-height: 24px; color: var(--foreground-muted); }
+.faq__intro .roll { margin-top: 32px; height: 40px; }
+.faq__list-col { grid-column: 7 / span 6; }
+
+/* Morphing accordion */
+.macc { --ink: #333; --fg: rgb(255 250 242 / .92); --fg-soft: rgb(255 255 255 / .78); --fg-dim: rgb(255 255 255 / .55); display: flex; flex-direction: column; gap: 8px; color: var(--fg); }
+.macc__row { position: relative; }
+.macc__goo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.macc__goo > div, .macc__crisp-panel { position: absolute; top: 0; left: 0; width: 100%; background: var(--ink); will-change: transform; }
+.macc__crisp-trigger { position: absolute; inset: 0 0 auto 0; height: 56px; z-index: 3; background: var(--ink); pointer-events: none; transition: background-color .3s cubic-bezier(.7, 0, .16, 1); }
+.macc__crisp-panel { z-index: 1; height: 0; }
+.macc__trigger { position: relative; z-index: 4; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 16px 22px; text-align: left; }
+.macc__trigger:hover + .macc__crisp-trigger { background: #3a3a3a; }
+.macc__index { min-width: 22px; font-size: 13px; font-weight: 500; color: var(--fg-dim); }
+.macc__q { flex: 1; font-size: 15px; font-weight: 380; line-height: 1.35; letter-spacing: -0.01em; }
+.macc__icon { width: 16px; height: 16px; color: var(--fg-soft); flex-shrink: 0; will-change: transform; }
+.macc__panel { position: relative; z-index: 2; height: 0; overflow: hidden; }
+.macc__panel-inner { margin-top: 10px; padding: 18px 22px 20px; }
+.macc__answer { font-size: 14px; font-weight: 380; line-height: 1.6; letter-spacing: -0.01em; color: var(--fg-soft); }
+.macc__answer .line-mask { margin-bottom: -0.18em; padding-bottom: 0.18em; }

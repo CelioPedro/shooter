@@ -1,0 +1,2 @@
+.slot { position: relative; background: var(--background); color: var(--foreground); border-top: 1px dashed var(--border); }
+.slot__label { position: absolute; left: var(--gutter); top: 140px; font-size: 14px; color: var(--foreground-muted); }

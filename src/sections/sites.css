@@ -1,0 +1,10 @@
+.sites { --ss-w: 864px; --ss-h: 540px; overflow: hidden; padding-block: 160px; background: var(--background); color: var(--foreground); }
+.sites__head { width: var(--ss-w); max-width: calc(100% - 32px); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.sites__title { max-width: 16ch; }
+.sites__head .btn { height: 48px; padding-inline: 18px; }
+.sites__stage { position: relative; margin-top: 64px; height: calc(var(--ss-h) * 1.7); cursor: grab; user-select: none; touch-action: pan-y; }
+.sites__stage:active { cursor: grabbing; }
+.sites__card { position: absolute; top: 50%; left: 50%; width: var(--ss-w); height: var(--ss-h); overflow: hidden; background: var(--surface); border: 0; padding: 0; will-change: transform; }
+.sites__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.sites__shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+@media (min-width: 1024px) { .sites__stage { touch-action: pan-x; } }
