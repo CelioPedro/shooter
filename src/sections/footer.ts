@@ -38,7 +38,7 @@ export const footerHTML = `
     </div>
     <div class="foot__divider" role="separator"></div>
     <div class="foot__bottom">
-      <div class="foot__legal"><span>© 2026 Âmbar Fotografia</span><span class="foot__sep">·</span><span>Fotos de demonstração: Unsplash</span>${link("Créditos das fotos", "/img/CREDITOS.md")}</div>
+      <div class="foot__legal"><span>© 2026 Âmbar Fotografia</span><span class="foot__sep">·</span><span>Fotos de demonstração: Unsplash</span>${link("Créditos das fotos", `${import.meta.env.BASE_URL}creditos.html`)}</div>
       <div class="foot__links">${["Privacidade", "Termos", "Contrato padrão"].map((l) => link(l)).join("")}</div>
     </div>
   </div>

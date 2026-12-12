@@ -11,6 +11,16 @@ npm run dev      # http://localhost:5173
 npm run build    # gera dist/
 ```
 
+## Publicar (GitHub Pages)
+
+O workflow `.github/workflows/deploy.yml` gera o site e publica a cada envio para a `main`, em
+`https://celiopedro.github.io/shooter/`. Ativação única: no repositório, **Settings → Pages → Source: GitHub Actions**.
+
+- O site é gerado com `BASE_PATH=/shooter/`. Caminhos de arquivos em `public/` dentro do código usam
+  `import.meta.env.BASE_URL` (veja `img()` em `src/lib/photos.ts`), nunca `/` fixo.
+- Com domínio próprio: crie `public/CNAME` com o domínio, troque `BASE_PATH` por `/` no workflow e atualize
+  `og:url`, `og:image`, `canonical` e o JSON-LD no `index.html`.
+
 ## Antes de publicar para um fotógrafo de verdade
 
 1. **Contato** em `src/lib/site.ts`: WhatsApp (só dígitos, com 55 e DDD), e-mail, cidade, Instagram.
@@ -18,7 +28,7 @@ npm run build    # gera dist/
 2. **Formulário** em `src/sections/cta.ts`: hoje só valida e mostra uma confirmação. Ligue a um serviço
    de formulários (Formspree, Netlify Forms, um endpoint próprio) ou troque por um link de WhatsApp.
 3. **Fotos**: troque os arquivos em `public/img/lg` (1600 px) e `public/img/sm` (640 px) mantendo os nomes,
-   ou edite a lista em `src/lib/photos.ts`. Apague `public/img/CREDITOS.md` e o link no rodapé.
+   ou edite a lista em `src/lib/photos.ts`. Apague `creditos.html` (e a entrada dele em `vite.config.ts`) e o link no rodapé.
 4. **Textos e preços**: cada seção está em `src/sections/<seção>.ts`. Preços ficam em `pricing.ts`
    e os "a partir de" dos cards em `features.ts`; mantenha os dois iguais.
 5. **SEO** em `index.html`: título, descrição, `og:image` com URL absoluta e o bloco JSON-LD

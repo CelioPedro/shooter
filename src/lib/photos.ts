@@ -1,6 +1,6 @@
 // Photo library: free photos from Unsplash (Unsplash License — free to use, no permission needed).
 // Files live in public/img/{lg,sm}/<slug>.webp (lg 1600px wide, sm 640px wide; avatars 240px square in sm only).
-// Credits are listed in public/img/CREDITOS.md and in the footer.
+// Credits are listed in creditos.html (linked from the footer).
 
 export type Niche = "casamento" | "retrato" | "marca" | "bastidor" | "avatar";
 export type Photo = { slug: string; id: string; niche: Niche; author: string; alt: string };
@@ -67,4 +67,4 @@ export const PHOTOS: Photo[] = [
 
 export const bySlug = Object.fromEntries(PHOTOS.map((p) => [p.slug, p])) as Record<string, Photo>;
 export const ofNiche = (n: Niche) => PHOTOS.filter((p) => p.niche === n);
-export const img = (slug: string, size: "lg" | "sm" = "lg") => `/img/${size}/${slug}.webp`;
+export const img = (slug: string, size: "lg" | "sm" = "lg") => `${import.meta.env.BASE_URL}img/${size}/${slug}.webp`;

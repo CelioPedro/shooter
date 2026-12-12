@@ -10,13 +10,15 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- Social previews. Swap og:url and the image for the real domain before publishing. -->
+    <!-- Social previews need absolute URLs. If the site moves to its own domain, update og:url, og:image and the JSON-LD image. -->
+    <meta property="og:url" content="https://celiopedro.github.io/shooter/" />
+    <link rel="canonical" href="https://celiopedro.github.io/shooter/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Âmbar Fotografia" />
     <meta property="og:title" content="Âmbar — fotografia e edição" />
     <meta property="og:description" content="Casamentos, retratos e marcas em Curitiba e em todo o Brasil. Edição autoral e presets." />
-    <meta property="og:image" content="/img/lg/cas-07.webp" />
+    <meta property="og:image" content="https://celiopedro.github.io/shooter/img/lg/cas-07.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Business card for search engines. Demo data: replace with the photographer's real details. -->
     <script type="application/ld+json">
@@ -25,7 +27,8 @@
       "@type": "ProfessionalService",
       "name": "Âmbar Fotografia",
       "description": "Fotografia de casamentos, retratos e marcas, com serviço de edição e presets.",
-      "image": "/img/lg/cas-07.webp",
+      "image": "https://celiopedro.github.io/shooter/img/lg/cas-07.webp",
+      "url": "https://celiopedro.github.io/shooter/",
       "priceRange": "R$ 450 – R$ 8.900",
       "address": { "@type": "PostalAddress", "addressLocality": "Curitiba", "addressRegion": "PR", "addressCountry": "BR" },
       "areaServed": [{ "@type": "City", "name": "Curitiba" }, { "@type": "Country", "name": "Brasil" }],

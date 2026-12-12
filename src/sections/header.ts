@@ -14,7 +14,7 @@ export const headerHTML = `
 </div>
 <header class="hdr" data-pad="top" data-theme="dark">
   <div class="hdr__bar">
-    <a class="hdr__logo" href="/" aria-label="Âmbar — início">
+    <a class="hdr__logo" href="${import.meta.env.BASE_URL}" aria-label="Âmbar — início">
       <span class="hdr__mark">${markSVG(["brand", "fg"])}</span>
       <span class="hdr__word">${wordSVG()}</span>
       <span class="hdr__by">fotografia &amp; edição</span>
