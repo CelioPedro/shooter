@@ -49,8 +49,9 @@
 .hdr__mark svg { grid-area: 1 / 1; height: 100%; width: auto; overflow: visible; }
 .hdr__mark [data-pass="brand"] { color: var(--brand); }
 .mark { display: block; }
-.hdr__word { font-family: var(--font-display); font-size: 30px; font-weight: 400; letter-spacing: -0.01em; line-height: 24px; }
-.hdr__by { font-size: 12px; color: var(--foreground-muted); line-height: 1; padding-bottom: 2px; }
+.hdr__word { display: block; padding-bottom: 1px; }
+.hdr__word svg { display: block; height: 21px; width: auto; }
+.hdr__by { font-size: 12px; color: var(--foreground-muted); line-height: 1; position: relative; top: 0.5px; }
 
 .hdr__nav { grid-column: 5 / span 4; display: flex; justify-content: center; gap: 24px; font-size: 16px; }
 .hdr__nav a { position: relative; color: var(--foreground-muted); transition: color .3s var(--ease-power2-out); }

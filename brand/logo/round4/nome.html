@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Instrument+Serif&family=Young+Serif&family=Geist:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--ink:#15120f;--brand:#c8734a;--paper:#f3efe8}
+*{margin:0;box-sizing:border-box}
+body{width:1880px;background:var(--paper);color:var(--ink);font-family:Geist,sans-serif;padding:56px 64px}
+h1{font:500 15px Geist;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:36px}
+.row{display:grid;grid-template-columns:230px 340px 1fr 1fr;gap:20px;align-items:stretch;margin-bottom:20px}
+.meta b{display:block;font:500 22px Geist;margin-bottom:6px}.meta span{font-size:14px;opacity:.65;line-height:1.45;display:block}
+.meta .rec{display:inline-block;margin-top:10px;background:var(--brand);color:var(--paper);font-size:12px;padding:4px 10px;border-radius:99px;opacity:1}
+.tile{border-radius:18px;display:flex;align-items:center;justify-content:center;padding:28px}
+.dark{background:var(--ink);color:var(--paper);--fg:var(--paper)}.light{background:#fff;border:1px solid #0001;color:var(--ink);--fg:var(--ink)}
+.hdr{justify-content:flex-start;padding-left:28px}
+.lock{display:flex;align-items:center}
+.lock svg{display:block}
+.s .lock{gap:10px}.s svg{height:24px}.s .w{font-size:30px}
+.l .lock{gap:22px}.l svg{height:78px}.l .w{font-size:96px}
+.w{line-height:1;white-space:nowrap}
+.acc{display:inline-block;padding-top:.3em;margin-top:-.3em;background:linear-gradient(to bottom,var(--brand) 0 var(--cut),var(--fg) var(--cut));-webkit-background-clip:text;background-clip:text;color:transparent}
+.f0 .w{font-family:"Instrument Serif";letter-spacing:-.01em}
+.f1 .w{font-family:Fraunces;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 72;letter-spacing:-.025em}
+.f2 .w{font-family:Fraunces;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 72;letter-spacing:-.03em}
+.f3 .w{font-family:"Young Serif";letter-spacing:-.02em}
+.f1 .acc{--cut:.505em}.f2 .acc{--cut:.62em}.f3 .acc{--cut:.36em}
+.l .w{transform:translateY(-.04em)}
+</style></head><body>
+<h1>Âmbar — estudo do nome · cabeçalho (tamanho real) · grande no escuro · grande no claro</h1>
+<div id="rows"></div>
+<script>
+const BODY="M30 76A40 40 0 0 1 70 36H186A40 40 0 0 1 226 76V80H30ZM56 47H78A6 6 0 0 1 84 53V63A6 6 0 0 1 78 69H56A6 6 0 0 1 50 63V53A6 6 0 0 1 56 47ZM30 96H226V180A40 40 0 0 1 186 220H70A40 40 0 0 1 30 180ZM86 150A42 42 0 1 0 170 150A42 42 0 1 0 86 150ZM106 150A22 22 0 1 0 150 150A22 22 0 1 0 106 150ZM96 202H160A4 4 0 0 1 164 206V206A4 4 0 0 1 160 210H96A4 4 0 0 1 92 206V206A4 4 0 0 1 96 202Z";
+const mark=`<svg viewBox="22 28 212 200"><path d="M30 80H226V96H30Z" fill="#c8734a"/><path d="${BODY}" fill="currentColor" fill-rule="evenodd"/></svg>`;
+const R=[
+ ["f0","Atual","Instrument Serif 400. Fina e estreita: some ao lado da câmera cheia.","Âmbar",false],
+ ["f1","A · Fraunces Soft","Semibold 600, serifas macias. Mesmo peso da câmera, acento terracota.","<span class=acc>Â</span>mbar",true],
+ ["f2","B · Fraunces Soft, minúsculas","Mesma fonte, “âmbar” em caixa baixa: mais próxima e descontraída.","<span class=acc>â</span>mbar",false],
+ ["f3","C · Young Serif","Retrô e encorpada, mais séria; peso único.","<span class=acc>Â</span>mbar",false]];
+rows.innerHTML=R.map(([c,n,d,w,rec])=>{const L=`<div class=lock>${mark}<span class=w>${w}</span></div>`;
+return `<div class="row ${c}"><div class=meta><b>${n}</b><span>${d}</span>${rec?'<span class=rec>recomendada</span>':''}</div>
+<div class="tile dark hdr s">${L}</div><div class="tile dark l">${L}</div><div class="tile light l">${L}</div></div>`}).join("");
+</script></body></html>

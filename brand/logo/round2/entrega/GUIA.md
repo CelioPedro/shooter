@@ -45,8 +45,8 @@ Em fotos claras, a versão preta.
 - Aplicar a versão escura sobre foto escura: use a versão sobre escuro.
 
 ## Notas
-- O nome é a fonte **Instrument Serif** (licença SIL OFL, permite uso em logo) convertida em contornos, com o espaço
-  entre "Â" e "m" ajustado à mão. Os arquivos não dependem da fonte instalada.
+- O nome é a fonte **Fraunces** (licença SIL OFL, permite uso em logo), versão Soft, peso 600, convertida em contornos, com o espaço
+  entre as letras ajustado à mão. Os arquivos não dependem da fonte instalada.
 - Antes do uso comercial, faça uma busca de marca no INPI e uma busca reversa de imagem. A câmera foi desenhada para
   se afastar das marcas conhecidas (corpo em pé, visor à esquerda, uma faixa só, fenda do filme), mas isso não
   substitui a busca.

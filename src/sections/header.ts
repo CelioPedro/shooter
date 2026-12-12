@@ -2,6 +2,7 @@ import { whatsappHref } from "../lib/site";
 import gsap from "gsap";
 import type Lenis from "lenis";
 import { markSVG } from "../lib/mark";
+import { wordSVG } from "../lib/wordmark";
 import "./header.css";
 
 export const headerHTML = `
@@ -15,7 +16,7 @@ export const headerHTML = `
   <div class="hdr__bar">
     <a class="hdr__logo" href="/" aria-label="Âmbar — início">
       <span class="hdr__mark">${markSVG(["brand", "fg"])}</span>
-      <span class="hdr__word">Âmbar</span>
+      <span class="hdr__word">${wordSVG()}</span>
       <span class="hdr__by">fotografia &amp; edição</span>
     </a>
     <nav class="hdr__nav" aria-label="Principal">

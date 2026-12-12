@@ -1,15 +1,15 @@
-"""Build the Âmbar logo kit SVGs: symbol, wordmark (accent split out), horizontal + stacked lockups, colourways."""
+"""Build the Âmbar logo kit SVGs (wordmark: Fraunces Soft 600): symbol, wordmark (accent split out), horizontal + stacked lockups, colourways."""
 import os
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 from build import BODY, BAND, X, Y, W, H
-F=r"C:/Users/celio/OneDrive/Área de Trabalho/shooter/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff"
+F="fraunces-soft-600.ttf"  # Fraunces (SIL OFL 1.1) instanced at wght 600, SOFT 100, WONK 0, opsz 72
 INK, BRAND, PAPER = "#15120f", "#c8734a", "#f3efe8"
 f=TTFont(F); gs=f.getGlyphSet(); upm=f["head"].unitsPerEm; hm=f["hmtx"]
 # glyph run: Â is drawn as A + circumflex so the accent can take the brand colour
-RUN=[("A",0),("m",-0.035),("b",-0.012),("a",-0.01),("r",-0.01)]  # (glyph, space before, in em) — optical spacing
+RUN=[("A",0),("m",-0.03),("b",-0.025),("a",-0.025),("r",-0.022)]  # (glyph, space before, in em) — optical spacing
 def word(size):
     s=size/upm; letters=SVGPathPen(gs); acc=SVGPathPen(gs); bp=BoundsPen(gs); x=0.0
     for i,(g,adj) in enumerate(RUN):
