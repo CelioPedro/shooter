@@ -1,0 +1,53 @@
+{
+ "brand": "Âmbar",
+ "tagline": "fotografia & edição",
+ "brief": "Fotógrafa de casamentos, retratos e marcas em Curitiba, com serviço de edição e presets. A marca troca o círculo antigo por uma câmera instantânea retrô: quente, artesanal e fácil de reconhecer no Instagram.",
+ "adjectives": [
+  "quente",
+  "artesanal",
+  "retrô",
+  "acolhedor"
+ ],
+ "criteria": "Sucesso: lembra as câmeras instantâneas sem copiar nenhuma marca, funciona em 16 px, em uma cor e sobre o escuro, e conversa com a paleta terracota do site.",
+ "industry": "services",
+ "mockups": [
+  "business-card",
+  "social",
+  "website",
+  "favicon-tab",
+  "tote",
+  "app-icon"
+ ],
+ "nav": [
+  "Portfólio",
+  "Serviços",
+  "Contato"
+ ],
+ "brand_color": "#c8734a",
+ "greyscale": false,
+ "designer": "Âmbar",
+ "round": 2,
+ "concepts": [
+  {
+   "name": "Faixa âmbar",
+   "symbol": "kit/simbolo-cor.svg",
+   "lockup": "kit/logo-horizontal-cor.svg",
+   "symbol_on_tile": "kit/simbolo-cor-sobre-escuro.svg",
+   "lockup_on_dark": "kit/logo-horizontal-sobre-escuro.svg",
+   "idea": "Uma câmera instantânea em pé, cortada por uma única faixa terracota; o acento do Â repete a mesma cor.",
+   "rationale": [
+    "Retrô e quente, sem a faixa arco-íris nem o layout de outras marcas",
+    "A faixa e o acento ligam símbolo e nome pela cor",
+    "Versão simplificada para 16 px, sem a fenda do filme"
+   ],
+   "symbol_on_dark": "kit/simbolo-cor-sobre-escuro.svg"
+  }
+ ],
+ "recommendation": "Faixa âmbar — direção aprovada; este é o acabamento final.",
+ "next_steps": [
+  "Aplicar no site (cabeçalho, rodapé, favicon)",
+  "Busca de marca no INPI antes do uso comercial",
+  "Imprimir um teste do cartão e da marca d'água"
+ ],
+ "tile_color": "#15120f"
+}

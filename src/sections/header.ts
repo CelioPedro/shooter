@@ -1,16 +1,8 @@
 import { whatsappHref } from "../lib/site";
 import gsap from "gsap";
 import type Lenis from "lenis";
+import { markSVG } from "../lib/mark";
 import "./header.css";
-
-// Own mark: a target (outer ring, inner ring, crosshair). Three paths, drawn inner → outer like the reference.
-const MARK_PATHS = [
-  "M13 9a4 4 0 1 1 0 8a4 4 0 1 1 0-8",
-  "M13 1.5v7M13 17.5v7M1.5 13h7M17.5 13h7",
-  "M13 2a11 11 0 1 1 0 22a11 11 0 1 1 0-22",
-];
-const markSvg = (pass: string) =>
-  `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" data-pass="${pass}" aria-hidden="true">${MARK_PATHS.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 
 export const headerHTML = `
 <div class="strip" data-theme="light">
@@ -22,7 +14,7 @@ export const headerHTML = `
 <header class="hdr" data-pad="top" data-theme="dark">
   <div class="hdr__bar">
     <a class="hdr__logo" href="/" aria-label="Âmbar — início">
-      <span class="hdr__mark">${markSvg("brand")}${markSvg("fg")}</span>
+      <span class="hdr__mark">${markSVG(["brand", "fg"])}</span>
       <span class="hdr__word">Âmbar</span>
       <span class="hdr__by">fotografia &amp; edição</span>
     </a>
@@ -95,15 +87,19 @@ export function initHeader(lenis: Lenis) {
   //   0 → .14s  both passes erase
   //   .34 → .8s brand (orange) redraws, inner → outer
   //   .68 → 1.1s fg (white) redraws over it, inner → outer
+  // Camera mark: the filled camera hides, its outline redraws in two passes, then the fill returns.
+  const fill = hdr.querySelector<SVGGElement>(".hdr__mark .mark__fill")!;
   const [brand, fg] = ["brand", "fg"].map((p) => [...hdr.querySelectorAll<SVGPathElement>(`[data-pass="${p}"] path`)]);
   const len = (_: number, el: SVGPathElement) => el.getTotalLength();
-  [...brand, ...fg].forEach((p) => { p.style.strokeDasharray = `${p.getTotalLength()}`; p.style.strokeDashoffset = "0"; });
+  [...brand, ...fg].forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l}`; p.style.strokeDashoffset = `${l}`; });
   let tl: gsap.core.Timeline | null = null;
   hdr.querySelector(".hdr__logo")!.addEventListener("mouseenter", () => {
     if (tl?.isActive()) return; // let a running redraw finish, like the reference
     tl = gsap.timeline({ delay: 0.07 })
-      .to([...brand, ...fg], { strokeDashoffset: len, duration: 0.14, ease: "power2.in" })
+      .to(fill, { opacity: 0, duration: 0.14, ease: "power2.in" })
       .to(brand, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out", stagger: 0.08 }, 0.34)
-      .to(fg, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 0.68);
+      .to(fg, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 0.68)
+      .to(fill, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.1)
+      .to([...brand, ...fg], { strokeDashoffset: len, duration: 0.01 }, 1.35);
   });
 }

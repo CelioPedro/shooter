@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { roll, rollBtn } from "../lib/ui";
 import { SITE } from "../lib/site";
+import { markSVG } from "../lib/mark";
 import "./footer.css";
 
 const COLS: [string, [string, string][]][] = [
@@ -10,11 +11,6 @@ const COLS: [string, [string, string][]][] = [
   ["Estúdio", [["Processo", "#processo"], ["Investimento", "#investimento"], ["Presets", "#presets"], ["Dúvidas", "#faq"], ["Contato", "#contato"]]],
 ];
 const link = (label: string, href = "#") => `<a class="flink roll" href="${href}">${roll(label)}</a>`;
-
-// Own mark, same three-path build as the header logo, scaled up.
-const MARK = ["M13 9a4 4 0 1 1 0 8a4 4 0 1 1 0-8", "M13 1.5v7M13 17.5v7M1.5 13h7M17.5 13h7", "M13 2a11 11 0 1 1 0 22a11 11 0 1 1 0-22"];
-const bigMark = (pass: string) =>
-  `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" data-pass="${pass}" aria-hidden="true">${MARK.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 
 export const footerHTML = `
 <footer id="footer" class="foot" data-theme="dark">
@@ -28,7 +24,7 @@ export const footerHTML = `
     <div class="foot__divider" role="separator"></div>
     <div class="foot__main">
       <div class="foot__news">
-        <div class="foot__logo">${bigMark("x").replace('stroke-width="2.2"', 'stroke-width="3"')}</div>
+        <div class="foot__logo">${markSVG()}</div>
         <p class="foot__drop"><b>Uma dica de edição por mês</b><span class="ping"></span><span class="muted">2.300 leitores</span></p>
         <form class="foot__form" onsubmit="return false">
           <input type="email" placeholder="voce@email.com" aria-label="E-mail" required />
@@ -36,7 +32,7 @@ export const footerHTML = `
           ${rollBtn("Assinar", { cls: "btn btn--brand btn--sm", tag: "submit" })}
         </form>
         <div class="foot__social">${[["IG", "Instagram"], ["TT", "TikTok"], ["YT", "YouTube"], ["PT", "Pinterest"]].map(([s, n]) => `<a href="#" aria-label="${n}">${s}</a>`).join("")}${link("Contato", "#contato")}</div>
-        <div class="foot__mark">${bigMark("brand")}${bigMark("fg")}</div>
+        <div class="foot__mark">${markSVG(["brand", "fg"])}</div>
       </div>
       ${COLS.map(([h, items]) => `<nav class="foot__col" aria-label="${h}"><button type="button" class="foot__col-h muted" aria-expanded="false">${h}<i aria-hidden="true"></i></button><div class="foot__col-links">${items.map(([l, h]) => link(l, h)).join("")}</div></nav>`).join("")}
     </div>
@@ -76,11 +72,16 @@ export function initFooter() {
 
   const mark = root.querySelector<HTMLElement>(".foot__mark")!;
   const [dark, light] = ["brand", "fg"].map((p) => [...mark.querySelectorAll<SVGPathElement>(`[data-pass="${p}"] path`)]);
+  const fill = mark.querySelector<SVGGElement>(".mark__fill")!;
   [...dark, ...light].forEach((p) => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+  gsap.set(fill, { opacity: 0 });
+  // Outline draws in (dark, then the ghost pass), then the filled camera settles over it.
   ScrollTrigger.create({ trigger: mark, start: "top 95%", once: true, onEnter: () => {
     gsap.timeline()
       .to(dark, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", stagger: 0.05 }, 0)
-      .to(light, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", stagger: 0.05 }, 0.12);
+      .to(light, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", stagger: 0.05 }, 0.12)
+      .to(fill, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.55)
+      .to([...dark, ...light], { opacity: 0, duration: 0.3 }, 0.75);
   } });
 
   // Studio clock (Curitiba time).

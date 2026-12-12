@@ -10,7 +10,7 @@
 
 .foot__main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; padding-block: 64px; }
 .foot__news { grid-column: span 5; display: flex; flex-direction: column; gap: 24px; }
-.foot__logo svg { width: 40px; height: 40px; }
+.foot__logo svg { width: auto; height: 44px; }
 .foot__drop { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .foot__drop .ping { width: 8px; height: 8px; }
 .foot__drop b { font-weight: 500; }
@@ -24,7 +24,7 @@
 .foot__social > a:not(.flink) { width: 32px; height: 32px; display: grid; place-items: center; transition: color .4s var(--ease-quart-out); }
 .foot__social > a:not(.flink):hover { color: var(--brand); }
 
-.foot__mark { display: grid; width: 265px; margin-top: 24px; }
+.foot__mark { display: grid; width: 220px; margin-top: 24px; }
 .foot__mark svg { grid-area: 1 / 1; width: 100%; height: auto; }
 .foot__mark [data-pass="brand"] { color: var(--foreground); }
 .foot__mark [data-pass="fg"] { color: color-mix(in srgb, var(--foreground) 10%, var(--background)); }
@@ -45,3 +45,6 @@
 .foot__col-h { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; font: inherit; text-align: left; cursor: default; }
 .foot__col-h i { display: none; }
 .foot__col-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow: hidden; }
+/* the big camera settles as a ghost, with only the band keeping some warmth */
+.foot__mark .mark__fill { color: color-mix(in srgb, var(--foreground) 10%, var(--background)); }
+.foot__mark .mark__fill path:first-child { opacity: .55; }
